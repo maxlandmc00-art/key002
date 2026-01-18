@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elecus Bot Service - FRANSIZ#YENİDEN</title>
+    <style>
+        :root {
+            --primary-color: #5865F2; 
+            --bg-color: #0f1014;
+            --card-bg: #1a1c23;
+            --text-color: #ffffff;
+            --accent-color: #00d2ff;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Arka Plan Efekti */
+        .bg-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--primary-color);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            border: 1px solid var(--border-color);
+            max-width: 420px;
+            width: 90%;
+            position: relative;
+        }
+
+        /* Sunucu Bilgi Alanı */
+        .server-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .server-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 10px rgba(88, 101, 242, 0.5);
+        }
+
+        .server-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin: 10px 0;
+            background: linear-gradient(90deg, #fff, var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            color: #b9bbbe;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        /* Key Kutusu */
+        .key-box {
+            background: #090a0d;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--primary-color);
+            font-family: 'Consolas', monospace;
+            font-size: 1rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            word-break: break-all;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .copy-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .copy-btn:hover {
+            background: #4752c4;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.4);
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 0.75rem;
+            color: #72767d;
+        }
+
+        /* Bildirim Baloncuğu */
+        .toast {
+            position: fixed;
+            top: 20px;
+            background: #43b581;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+            animation: slideDown 0.4s ease forwards;
+            z-index: 100;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    
+    <div id="toast" class="toast">Key Başarıyla Kopyalandı!</div>
+
+    <div class="container">
+        <div class="server-header">
+            <img src="https://images-ext-1.discordapp.net/external/ptal-svYNilVcByVfrHhOOzyzphJwCK-wGF96w5CDdc/https/cdn.discordapp.com/icons/1460233850092519475/a_ab4356b1a3d0dbfb255aa9aaebb62ec9.gif?width=80&height=80" alt="FRANSIZ#YENİDEN" class="server-icon">
+            <div class="server-name">FRANSIZ#YENİDEN</div>
+        </div>
+
+        <h1>Elecus Bot Servisi</h1>
+        <p class="description">Özel bot erişim anahtarınız aşağıdadır. Lütfen güvenli bir yerde saklayın.</p>
+        
+        <div class="key-box" id="keyText">
+            ASkso29LsjaooejLAaisldsk26as.gg/bdfd
+        </div>
+
+        <button class="copy-btn" onclick="copyKey()">Anahtarı Kopyala</button>
+
+        <div class="footer">
+            &copy; 2026 Elecus Special Bot Service <br> Powered by FRANSIZ#YENİDEN
+        </div>
+    </div>
+
+    <script>
+        function copyKey() {
+            const keyText = document.getElementById('keyText').innerText;
+            navigator.clipboard.writeText(keyText).then(() => {
+                const toast = document.getElementById('toast');
+                toast.style.display = 'block';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 2500);
+            });
+        }
+    </script>
+</body>
+</html>
